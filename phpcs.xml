@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<ruleset name="AgendaLite">
+  <description>Project PHPCS rules for Agenda Lite legacy codebase.</description>
+
+  <arg name="basepath" value="."/>
+  <arg name="colors"/>
+  <arg name="parallel" value="8"/>
+  <arg value="sp"/>
+
+  <file>includes/Admin</file>
+  <file>includes/Rest</file>
+  <file>templates</file>
+  <file>plugin-root.php</file>
+
+  <rule ref="WordPress">
+    <!-- Legacy style conventions intentionally kept in this codebase. -->
+    <exclude name="WordPress.PHP.YodaConditions"/>
+    <exclude name="Universal.Operators.DisallowShortTernary"/>
+    <exclude name="Squiz.Commenting.FunctionComment"/>
+    <exclude name="Squiz.Commenting.ClassComment"/>
+    <exclude name="Generic.Commenting.DocComment.MissingShort"/>
+    <exclude name="WordPress.NamingConventions.ValidVariableName"/>
+    <exclude name="Universal.NamingConventions.NoReservedKeywordParameterNames"/>
+
+    <!-- Known legacy patterns kept for compatibility and performance. -->
+    <exclude name="Generic.CodeAnalysis.ForLoopWithTestFunctionCall"/>
+    <exclude name="Squiz.PHP.DisallowSizeFunctionsInLoops"/>
+    <exclude name="Generic.CodeAnalysis.UnusedFunctionParameter"/>
+    <exclude name="Generic.CodeAnalysis.EmptyStatement"/>
+    <exclude name="Generic.CodeAnalysis.UnconditionalIfStatement"/>
+    <exclude name="WordPress.DateTime.CurrentTimeTimestamp.Requested"/>
+    <exclude name="WordPress.WP.GlobalVariablesOverride.Prohibited"/>
+    <exclude name="WordPress.WP.Capabilities.Unknown"/>
+    <exclude name="WordPress.WP.CronInterval.ChangeDetected"/>
+    <exclude name="WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode"/>
+    <exclude name="WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents"/>
+    <exclude name="WordPress.WP.AlternativeFunctions.file_system_operations_is_writable"/>
+  </rule>
+</ruleset>

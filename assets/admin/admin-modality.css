@@ -1,0 +1,78 @@
+.lc-day-modality {
+  display: flex;
+  align-items: center;
+  margin-top: 8px;
+}
+
+.lc-day-modality.is-disabled {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.lc-modality-select {
+  font-size: 13px;
+  padding: 4px 28px 4px 10px;
+  border: 1px solid var(--lc-border, #e5e7eb);
+  border-radius: 8px;
+  background-color: #fff;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+  background-size: 12px;
+  -webkit-appearance: none;
+  appearance: none;
+  color: #374151;
+  cursor: pointer;
+  height: 32px;
+  min-width: 168px;
+  transition: border-color 0.15s ease;
+}
+
+.lc-modality-select:hover {
+  border-color: #d1d5db;
+}
+
+.lc-modality-select:focus {
+  border-color: var(--lc-accent, #3858e9);
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(56, 88, 233, 0.12);
+}
+
+.lc-modality-select:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.lc-modality-badge {
+  display: inline-flex;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 20px;
+  letter-spacing: 0.02em;
+  vertical-align: middle;
+  margin-left: 6px;
+  line-height: 1.5;
+}
+
+.lc-modality-presencial {
+  background: #ecfdf5;
+  color: #065f46;
+}
+
+.lc-modality-virtual {
+  background: #eff6ff;
+  color: #1e40af;
+}
+
+.lc-modality-mixto {
+  background: #fefce8;
+  color: #854d0e;
+}
+
+@media (max-width: 782px) {
+  .lc-modality-select {
+    width: 100%;
+    min-width: unset;
+  }
+}
