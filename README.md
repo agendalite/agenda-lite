@@ -26,7 +26,7 @@ It is built as a standalone free plugin: no hidden premium screens, no locked bo
 
 ## Installation
 
-1. Download the latest release ZIP from [GitHub Releases](https://github.com/agendalite/agenda-lite/releases).
+1. Download the latest release ZIP from [GitHub Releases](https://github.com/agendalite/agendalite/releases).
 2. In WordPress, go to **Plugins > Add New > Upload Plugin**.
 3. Upload the release ZIP and activate Agenda Lite.
 4. Go to **Agenda Lite > Settings** to configure your booking preferences.
