@@ -1917,7 +1917,13 @@
       const map = {
         CLP: { symbol: '$', decimal: ',', thousand: '.', decimals: 0 },
         USD: { symbol: '$', decimal: '.', thousand: ',', decimals: 2 },
+        ARS: { symbol: '$', decimal: ',', thousand: '.', decimals: 2 },
+        BRL: { symbol: 'R$', decimal: ',', thousand: '.', decimals: 2 },
+        COP: { symbol: '$', decimal: ',', thousand: '.', decimals: 0 },
         EUR: { symbol: '€', decimal: ',', thousand: '.', decimals: 2 },
+        MXN: { symbol: '$', decimal: '.', thousand: ',', decimals: 2 },
+        PEN: { symbol: 'S/', decimal: '.', thousand: ',', decimals: 2 },
+        UYU: { symbol: '$U', decimal: ',', thousand: '.', decimals: 2 },
       };
       return map[code] || map.CLP;
     }
@@ -2681,7 +2687,7 @@
         const convertedAmount = roundMoney((totals.chargeNow * baseMethodAmount) / baseChargeNow);
         const shouldShowConvertedBadge = methodCurrency && methodCurrency !== displayCurrency;
         if (shouldShowConvertedBadge) {
-          badgeEl.textContent = `Se cobrará: ${formatMoney(convertedAmount, effectiveCurrency)}`;
+          badgeEl.textContent = `Se cobrará: ${formatMoney(convertedAmount, effectiveCurrency)} ${effectiveCurrency}`;
           badgeEl.hidden = false;
           badgeEl.removeAttribute('aria-hidden');
           return;
@@ -4470,9 +4476,15 @@
       const meta = {
         CLP: { symbol: '$', decimal: ',', thousand: '.' },
         USD: { symbol: '$', decimal: '.', thousand: ',' },
+        ARS: { symbol: '$', decimal: ',', thousand: '.' },
+        BRL: { symbol: 'R$', decimal: ',', thousand: '.' },
+        COP: { symbol: '$', decimal: ',', thousand: '.' },
         EUR: { symbol: '€', decimal: ',', thousand: '.' },
+        MXN: { symbol: '$', decimal: '.', thousand: ',' },
+        PEN: { symbol: 'S/', decimal: '.', thousand: ',' },
+        UYU: { symbol: '$U', decimal: ',', thousand: '.' },
       }[c] || { symbol: '$', decimal: ',', thousand: '.' };
-      const zeroDecimals = ['CLP', 'JPY', 'HUF', 'TWD'];
+      const zeroDecimals = ['CLP', 'COP', 'JPY', 'HUF', 'TWD'];
       const decimals = zeroDecimals.includes(c) ? 0 : 2;
       const formatted = Number(value || 0).toLocaleString('es-CL', {
         minimumFractionDigits: decimals,
@@ -4621,6 +4633,23 @@
     const snapshotSubtotalLabel = formatMoneyLabel(snapshotSubtotal, breakdownCurrency);
     const snapshotTaxAmountLabel = formatMoneyLabel(snapshotTaxAmount, breakdownCurrency);
     const snapshotServiceTotalLabel = formatMoneyLabel(snapshotServiceTotal, breakdownCurrency);
+    const snapshotPriceMode = String(snapshotEvent.price_mode || '').toLowerCase();
+    const snapshotPartialPercent = Math.max(0, Number(snapshotEvent.partial_percent || 0));
+    const snapshotPartialFixed = Math.max(0, Number(snapshotEvent.partial_fixed_amount || 0));
+    let expectedPayNowAmount = 0;
+    if (snapshotPriceMode === 'partial_percent' && snapshotPartialPercent > 0 && snapshotServiceTotal > 0) {
+      expectedPayNowAmount = roundMoney(snapshotServiceTotal * (snapshotPartialPercent / 100));
+    } else if (snapshotPriceMode === 'partial_fixed' && snapshotPartialFixed > 0 && snapshotServiceTotal > 0) {
+      const partialBase = roundMoney(snapshotPartialFixed + snapshotExtrasTotalRaw);
+      expectedPayNowAmount = roundMoney(Math.min(snapshotServiceTotal, computeSnapshotTaxTotals(partialBase).total));
+    }
+    let receiptPayNowAmount = rawPaymentAmount;
+    if (expectedPayNowAmount > 0 && (!receiptPayNowAmount || Math.abs(receiptPayNowAmount - snapshotServiceTotal) <= 0.05)) {
+      receiptPayNowAmount = expectedPayNowAmount;
+    }
+    const receiptPayNowLabel = receiptPayNowAmount > 0
+      ? formatMoneyLabel(receiptPayNowAmount, data.payment_currency || breakdownCurrency)
+      : '-';
     const snapshotExtraItems = Array.isArray(snapshotExtras.items) ? snapshotExtras.items : [];
     const snapshotExtraHours = (snapshotExtras?.hours && typeof snapshotExtras.hours === 'object') ? snapshotExtras.hours : {};
     const snapshotExtraDetailRows = [];
@@ -4991,8 +5020,8 @@
         const serviceBaseLabel = formatMoneyLabel(snapshotServiceBaseTotals.subtotal, breakdownCurrency);
         const serviceBaseTotalLabel = formatMoneyLabel(snapshotServiceBaseTotals.total, breakdownCurrency);
         const extrasTotalLabel = formatMoneyLabel(snapshotExtrasTotals.total, breakdownCurrency);
-        const payNowLabel = hasPaymentAmount && rawPaymentAmount > 0
-          ? snapshotServiceTotalLabel
+        const payNowLabel = receiptPayNowAmount > 0
+          ? receiptPayNowLabel
           : snapshotServiceTotalLabel;
 
         paymentContextRows.push(sectionRow('Servicio base'));

@@ -871,7 +871,7 @@ trait AdminSaveSettingsTrait {
 		$current_settings = get_option( 'litecal_settings', array() );
 		if ( $tab === 'general' ) {
 			$currency = strtoupper( sanitize_text_field( wp_unslash( $_POST['currency'] ?? 'USD' ) ) );
-			if ( ! in_array( $currency, array( 'CLP', 'USD' ), true ) ) {
+			if ( ! in_array( $currency, self::supported_currency_codes(), true ) ) {
 				$currency = 'USD';
 			}
 			$time_format = sanitize_text_field( wp_unslash( $_POST['time_format'] ?? '12h' ) );

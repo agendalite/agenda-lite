@@ -13,36 +13,27 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 class FinanceService {
 
-	public static function currency_flag( $currency ) {
-		$map = array(
-			'CLP' => '🇨🇱',
-			'USD' => '🇺🇸',
-			'EUR' => '🇪🇺',
-			'AUD' => '🇦🇺',
-			'BRL' => '🇧🇷',
-			'CAD' => '🇨🇦',
-			'CNY' => '🇨🇳',
-			'CZK' => '🇨🇿',
-			'DKK' => '🇩🇰',
-			'HKD' => '🇭🇰',
-			'HUF' => '🇭🇺',
-			'ILS' => '🇮🇱',
-			'JPY' => '🇯🇵',
-			'MYR' => '🇲🇾',
-			'MXN' => '🇲🇽',
-			'NOK' => '🇳🇴',
-			'NZD' => '🇳🇿',
-			'PHP' => '🇵🇭',
-			'PLN' => '🇵🇱',
-			'GBP' => '🇬🇧',
-			'RUB' => '🇷🇺',
-			'SGD' => '🇸🇬',
-			'SEK' => '🇸🇪',
-			'CHF' => '🇨🇭',
-			'TWD' => '🇹🇼',
-			'THB' => '🇹🇭',
+	public static function currency_options() {
+		return array(
+			'ARS' => __( 'ARS (Peso argentino)', 'agenda-lite' ),
+			'BRL' => __( 'BRL (Real brasileño)', 'agenda-lite' ),
+			'CLP' => __( 'CLP (Peso chileno)', 'agenda-lite' ),
+			'COP' => __( 'COP (Peso colombiano)', 'agenda-lite' ),
+			'EUR' => __( 'EUR (Euro)', 'agenda-lite' ),
+			'MXN' => __( 'MXN (Peso mexicano)', 'agenda-lite' ),
+			'PEN' => __( 'PEN (Sol peruano)', 'agenda-lite' ),
+			'USD' => __( 'USD (Dólar estadounidense)', 'agenda-lite' ),
+			'UYU' => __( 'UYU (Peso uruguayo)', 'agenda-lite' ),
 		);
-		return (string) ( $map[ strtoupper( (string) $currency ) ] ?? '' );
+	}
+
+	public static function supported_currency_codes() {
+		return array_keys( self::currency_options() );
+	}
+
+	public static function currency_flag( $currency ) {
+		unset( $currency );
+		return '';
 	}
 
 	public static function tax_settings( $settings = null ) {
@@ -265,6 +256,18 @@ class FinanceService {
 				'thousand' => '.',
 				'example'  => '100,00',
 			),
+			'ARS' => array(
+				'symbol'   => '$',
+				'decimal'  => ',',
+				'thousand' => '.',
+				'example'  => '10.000',
+			),
+			'COP' => array(
+				'symbol'   => '$',
+				'decimal'  => ',',
+				'thousand' => '.',
+				'example'  => '10.000',
+			),
 			'CAD' => array(
 				'symbol'   => '$',
 				'decimal'  => '.',
@@ -321,6 +324,12 @@ class FinanceService {
 			),
 			'MXN' => array(
 				'symbol'   => '$',
+				'decimal'  => '.',
+				'thousand' => ',',
+				'example'  => '100.00',
+			),
+			'PEN' => array(
+				'symbol'   => 'S/',
 				'decimal'  => '.',
 				'thousand' => ',',
 				'example'  => '100.00',
@@ -391,6 +400,12 @@ class FinanceService {
 				'thousand' => ',',
 				'example'  => '100.00',
 			),
+			'UYU' => array(
+				'symbol'   => '$U',
+				'decimal'  => ',',
+				'thousand' => '.',
+				'example'  => '100,00',
+			),
 		);
 		return $map[ $currency ] ?? $map['CLP'];
 	}
@@ -413,7 +428,7 @@ class FinanceService {
 
 	public static function format_money( $value, $currency ) {
 		$meta          = self::currency_meta( $currency );
-		$zero_decimals = array( 'CLP', 'JPY', 'HUF', 'TWD' );
+		$zero_decimals = array( 'CLP', 'COP', 'JPY', 'HUF', 'TWD' );
 		$decimals      = in_array( strtoupper( (string) $currency ), $zero_decimals, true ) ? 0 : 2;
 		return number_format( (float) $value, $decimals, $meta['decimal'], $meta['thousand'] );
 	}

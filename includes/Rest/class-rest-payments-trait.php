@@ -71,23 +71,21 @@ trait RestPaymentsTrait {
 		$snapshot       = Bookings::decode_snapshot( $booking );
 		$amount         = (float) $booking->payment_amount;
 		if ( $amount <= 0 ) {
-			$snapshot_total = (float) ( $snapshot['event']['service_total'] ?? 0 );
-			if ( $snapshot_total > 0 ) {
-				$amount = $snapshot_total;
-			}
-		}
-		if ( $amount <= 0 ) {
 			$event_options        = json_decode( $event->options ?: '[]', true );
-			$price_mode           = $event_options['price_mode'] ?? 'total';
-			$partial_percent      = (int) ( $event_options['partial_percent'] ?? 30 );
-			$partial_fixed_amount = (float) ( $event_options['partial_fixed_amount'] ?? 0 );
+			$snapshot_event       = is_array( $snapshot['event'] ?? null ) ? $snapshot['event'] : array();
+			$price_mode           = $snapshot_event['price_mode'] ?? ( $event_options['price_mode'] ?? 'total' );
+			$partial_percent      = (int) ( $snapshot_event['partial_percent'] ?? ( $event_options['partial_percent'] ?? 30 ) );
+			$partial_fixed_amount = (float) ( $snapshot_event['partial_fixed_amount'] ?? ( $event_options['partial_fixed_amount'] ?? 0 ) );
 			if ( ! in_array( $partial_percent, array( 10, 20, 30, 40, 50, 60, 70, 80, 90 ), true ) ) {
 				$partial_percent = 30;
 			}
 			$settings  = get_option( 'litecal_settings', array() );
 			$tax_model = \LiteCal\Admin\Admin::tax_settings( $settings );
-			$base      = \LiteCal\Admin\Admin::calculate_tax_totals( (float) $event->price, $tax_model );
-			$amount    = (float) ( $base['total'] ?? (float) $event->price );
+			$amount    = (float) ( $snapshot_event['service_total'] ?? 0 );
+			if ( $amount <= 0 ) {
+				$base   = \LiteCal\Admin\Admin::calculate_tax_totals( (float) $event->price, $tax_model );
+				$amount = (float) ( $base['total'] ?? (float) $event->price );
+			}
 			if ( $price_mode === 'partial_percent' ) {
 				$amount = round( $amount * ( $partial_percent / 100 ), 2 );
 			}

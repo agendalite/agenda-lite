@@ -1604,6 +1604,14 @@ class Admin {
 		return FinanceService::currency_flag( $currency );
 	}
 
+	public static function currency_options() {
+		return FinanceService::currency_options();
+	}
+
+	public static function supported_currency_codes() {
+		return FinanceService::supported_currency_codes();
+	}
+
 	public static function tax_settings( $settings = null ) {
 		return FinanceService::tax_settings( $settings );
 	}

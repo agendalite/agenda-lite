@@ -1485,7 +1485,7 @@ class PublicSite {
 		if ( ! $requires_payment || $amount <= 0 ) {
 			return __( 'Gratis', 'agenda-lite' );
 		}
-		$zero_decimals = array( 'CLP', 'JPY', 'HUF', 'TWD' );
+		$zero_decimals = array( 'CLP', 'COP', 'JPY', 'HUF', 'TWD' );
 		$decimals      = in_array( $currency, $zero_decimals, true ) ? 0 : 2;
 		$formatted     = number_format( $amount, $decimals, ',', '.' );
 		return '$' . $formatted . ' ' . $currency;

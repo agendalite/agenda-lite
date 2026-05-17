@@ -719,7 +719,7 @@ Saludos,
 						$service_base_subtotal_label = wp_strip_all_tags( \LiteCal\Admin\Admin::format_money_label( (float) $service_base_totals['subtotal'], $breakdown_currency ) );
 						$service_base_tax_label      = wp_strip_all_tags( \LiteCal\Admin\Admin::format_money_label( (float) $service_base_totals['tax_amount'], $breakdown_currency ) );
 						$service_base_total_label    = wp_strip_all_tags( \LiteCal\Admin\Admin::format_money_label( (float) $service_base_totals['total'], $breakdown_currency ) );
-						$pay_now_label               = $service_total_label !== '-' ? $service_total_label : $payment_amount_label;
+						$pay_now_label               = $payment_amount > 0 ? $payment_amount_label : $service_total_label;
 
 						$payment_rows .= $section_row( __( 'Servicio base', 'agenda-lite' ) );
 						if ( $show_tax_rows ) {

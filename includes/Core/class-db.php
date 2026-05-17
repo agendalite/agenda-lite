@@ -471,7 +471,10 @@ class DB {
 			$settings = array();
 		}
 		$changed = false;
-		if ( empty( $settings['currency'] ) || ! in_array( strtoupper( (string) $settings['currency'] ), array( 'USD', 'CLP' ), true ) ) {
+		$allowed_currencies = class_exists( '\LiteCal\Admin\FinanceService' )
+			? \LiteCal\Admin\FinanceService::supported_currency_codes()
+			: array( 'ARS', 'BRL', 'CLP', 'COP', 'EUR', 'MXN', 'PEN', 'USD', 'UYU' );
+		if ( empty( $settings['currency'] ) || ! in_array( strtoupper( (string) $settings['currency'] ), $allowed_currencies, true ) ) {
 			$settings['currency'] = 'USD';
 			$changed              = true;
 		}

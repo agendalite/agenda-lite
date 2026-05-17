@@ -29,7 +29,9 @@ class Events {
 		$clean             = array();
 		$allowed_locations = array( 'custom', 'presencial', 'google_meet', 'zoom' );
 		$allowed_status    = array( 'active', 'draft', 'inactive' );
-		$allowed_currency  = array( 'CLP', 'USD', 'EUR', 'MXN', 'COP', 'PEN', 'ARS', 'BRL' );
+		$allowed_currency  = class_exists( '\LiteCal\Admin\FinanceService' )
+			? \LiteCal\Admin\FinanceService::supported_currency_codes()
+			: array( 'ARS', 'BRL', 'CLP', 'COP', 'EUR', 'MXN', 'PEN', 'USD', 'UYU' );
 		foreach ( (array) $data as $key => $value ) {
 			$key = sanitize_key( (string) $key );
 			switch ( $key ) {

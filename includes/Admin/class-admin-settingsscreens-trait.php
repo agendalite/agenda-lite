@@ -911,11 +911,7 @@ Saludos,
 			echo '<div class="lc-inline-title"><strong>' . esc_html__( 'Preferencias', 'agenda-lite' ) . '</strong></div>';
 			echo '<label>' . esc_html__( 'Moneda global', 'agenda-lite' ) . '</label>';
 			echo '<select name="currency" data-lc-currency-select>';
-			$currencies = array(
-				'USD' => 'USD (Dólar estadounidense)',
-				'CLP' => 'CLP (Peso chileno)',
-			);
-			foreach ( $currencies as $code => $label ) {
+			foreach ( self::currency_options() as $code => $label ) {
 				echo '<option value="' . esc_attr( $code ) . '" ' . selected( (string) $currency, (string) $code, false ) . '>' . esc_html( $label ) . '</option>';
 			}
 			echo '</select>';

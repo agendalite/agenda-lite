@@ -6681,7 +6681,7 @@
       return new Intl.NumberFormat('es-CL', {
         style: 'currency',
         currency: normalizedCurrency,
-        maximumFractionDigits: normalizedCurrency === 'CLP' ? 0 : 2,
+        maximumFractionDigits: ['CLP', 'COP'].includes(normalizedCurrency) ? 0 : 2,
       }).format(amount);
     };
 
