@@ -4,7 +4,7 @@ Tags: booking, appointments, calendar, scheduling, reservations
 Requires at least: 6.0
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -89,6 +89,13 @@ No. Bundled assets are served locally from `/assets/vendor`.
 
 == Changelog ==
 
+= 1.0.1 =
+* Maintenance release for Agenda Lite.
+* Added supported currencies: ARS, BRL, CLP, COP, EUR, MXN, PEN, USD, and UYU.
+* Fixed a runtime fatal error when initializing default settings on installations that call the centralized currency list.
+* Fixed payment receipts and emails so "Pay now" shows the actual amount due/paid for percentage or fixed deposits.
+* Improved money formatting for zero-decimal currencies such as CLP and COP.
+
 = 1.0.0 =
 * First public stable release.
 * Builder-safe widgets/blocks (stable editor placeholder; real frontend rendering).
@@ -99,6 +106,9 @@ No. Bundled assets are served locally from `/assets/vendor`.
 * Packaging aligned for WordPress.org and GitHub.
 
 == Upgrade Notice ==
+
+= 1.0.1 =
+Maintenance release: fixes currency initialization and payment receipt totals.
 
 = 1.0.0 =
 Initial stable release of Agenda Lite Free.

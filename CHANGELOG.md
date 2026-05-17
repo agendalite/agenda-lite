@@ -1,14 +1,20 @@
 # Changelog
 
+## 1.0.1
+
+Actualización de mantenimiento de Agenda Lite.
+
+### Corregido
+- Fatal error en instalaciones donde el runtime inicial consultaba `FinanceService::supported_currency_codes()`.
+- Fila **A pagar ahora** en recibos y correos: ahora muestra el monto efectivamente cobrado cuando el servicio usa anticipo por porcentaje o monto fijo.
+
+### Mejorado
+- Monedas disponibles: ARS, BRL, CLP, COP, EUR, MXN, PEN, USD y UYU.
+- Formato de montos para monedas sin decimales como CLP y COP.
+
 ## 1.0.0
 
 Primera versión estable pública de Agenda Lite (Free) y empaquetado alineado para GitHub / WordPress.org.
-
-### Actualización de mantenimiento
-- Se agregan monedas disponibles en la versión Free: ARS, BRL, CLP, COP, EUR, MXN, PEN, USD y UYU.
-- Se corrige un fatal error en instalaciones donde el runtime inicial consultaba `FinanceService::supported_currency_codes()`.
-- Se corrige la fila **A pagar ahora** en recibos y correos para que muestre el monto efectivamente cobrado cuando el servicio usa anticipo por porcentaje o monto fijo.
-- Se mejora el formato de montos para monedas sin decimales como CLP y COP.
 
 ### Agregado
 - Sección **Clientes** en admin: historial agrupado por correo (nombre, email, teléfono, totales, última reserva) + exportación CSV.

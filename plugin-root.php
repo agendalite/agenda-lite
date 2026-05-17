@@ -3,7 +3,7 @@
  * Plugin Name: Agenda Lite
  * Plugin URI: https://www.agendalite.com
  * Description: Plataforma profesional de reservas online para WordPress: agenda, pagos, automatizaciones e integraciones.
- * Version: 1.0.0
+ * Version: 1.0.1
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * Author: Hostnauta
@@ -23,7 +23,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'LITECAL_VERSION', '1.0.0' );
+define( 'LITECAL_VERSION', '1.0.1' );
 define( 'LITECAL_PATH', plugin_dir_path( __FILE__ ) );
 define( 'LITECAL_URL', plugin_dir_url( __FILE__ ) );
 define( 'LITECAL_TEXTDOMAIN', 'agenda-lite' );

@@ -1,8 +1,8 @@
-# Agenda Lite Free (v1.0.0)
+# Agenda Lite 1.0.1
 
 Agenda Lite es un plugin de reservas para WordPress diseñado para gestionar servicios, profesionales, disponibilidad y reservas online desde una interfaz clara, moderna y eficiente. Incluye páginas públicas de reserva, panel administrativo, gestión de clientes, exportaciones y herramientas de seguridad antiabuso para operar con mayor control.
 
-## Funcionalidades principales de Agenda Lite Free
+## Funcionalidades principales de Agenda Lite
 - Reservas ilimitadas para operar sin límites de agenda.
 - Servicios ilimitados para ofrecer todas tus atenciones o tipos de cita.
 - Profesionales ilimitados para equipos pequeños o grandes.
@@ -35,7 +35,7 @@ Agenda Lite es un plugin de reservas para WordPress diseñado para gestionar ser
 - Desglose de cobro consistente entre frontend, correos y recibos (subtotal, impuesto, total).
 - Mejoras de presentación de precios e indicadores de impuesto en la ficha del servicio.
 
-## Actualización de moneda y recibos
+## Agenda Lite 1.0.1
 - Monedas soportadas en Free: ARS, BRL, CLP, COP, EUR, MXN, PEN, USD y UYU.
 - Ajustes de compatibilidad para que nuevas instalaciones inicialicen la moneda sin errores fatales.
 - Recibos y correos distinguen correctamente entre **Total servicio** y **A pagar ahora**, incluyendo anticipos por porcentaje o monto fijo.
